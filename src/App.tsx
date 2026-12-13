@@ -1,12 +1,17 @@
-//import { Navigate, Route, Routes } from "react-router";
-import ReportLostItem from "./Pages/ReportLostItem";
 
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import ReportFoundItem from "./Pages/ReportFoundItem";
+import ReportLostItem from "./Pages/ReportLostItem";
 
 function App() {
   return (
-    <div >
-   <ReportLostItem />
-   </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to="/report-lost" />} />
+        <Route path="/report-lost" element={<ReportLostItem />} />
+        <Route path="/report-found" element={<ReportFoundItem />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

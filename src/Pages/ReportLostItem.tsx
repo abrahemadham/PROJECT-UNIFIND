@@ -73,23 +73,23 @@ const ReportLostItem = () => {
         </div>
 
         {/* Lost and Found Buttons */}
-        <div className="flex flex-row items-center bg-gray-200 rounded-lg p-1.5 gap-1 w-fit mb-6">
+  <div className="flex flex-row items-center bg-gray-200 rounded-lg p-1.5 gap-1 w-fit mb-6">
 
-          <button
-            type="button"
-            className="bg-forest text-white py-2 px-4 rounded-md"
-          >
-            Lost Item
-          </button>
+   <a
+  href="/report-lost"
+  className="bg-forest text-white py-2 px-4 rounded-md"
+>
+  Lost Item
+</a>
 
-          <button
-            type="button"
-            className="bg-transparent text-navy py-2 px-4 rounded-md hover:bg-gray-300"
-          >
-            Found Item
-          </button>
+<a
+  href="/report-found"
+  className="bg-transparent text-navy py-2 px-4 rounded-md hover:bg-gray-300"
+>
+  Found Item
+</a>
 
-        </div>
+  </div>
 
         {/* Success Message */}
         {success && (
