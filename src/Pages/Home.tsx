@@ -48,7 +48,7 @@ function Home() {
 
                                 <a
                                     href="/browse"
-                                    className="bg-lime text-forest px-6 py-3 rounded-lg font-semibold"
+                                    className="bg-lime text-forest px-6 py-3 rounded-lg font-semibold hover:bg-green-400"
                                 >
                                     Browse Items
                                 </a>
