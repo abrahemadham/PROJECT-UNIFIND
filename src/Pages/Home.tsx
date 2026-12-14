@@ -128,22 +128,13 @@ function Home() {
 
                     <div className="max-w-7xl mx-auto px-6">
 
-                        <div className="text-center mb-8">
 
-                            <h2 className="text-2xl md:text-[32px] font-bold text-forest">
 
-                                How UNIFIND Works
 
-                            </h2>
 
-                            <p className="text-sm text-gray-600 mt-1">
 
-                                Three simple steps to reunite students
-                                with their belongings.
 
-                            </p>
 
-                        </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
