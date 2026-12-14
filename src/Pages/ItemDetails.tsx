@@ -1,4 +1,3 @@
-
 import type { Item } from "../Data/itemData";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -16,9 +15,7 @@ function ItemDetails({ item }: { item: Item }) {
                     href="/browse"
                     className="text-sm font-semibold text-forest"
                 >
-
                     ← Back to Browse Items
-
                 </a>
 
                 {/* Item Details Card */}
@@ -34,7 +31,7 @@ function ItemDetails({ item }: { item: Item }) {
                             <img
                                 src={item.imageUrl}
                                 alt={item.title}
-                                className="w-full h-full min-h-72 object-cover"
+                                className="w-full h-full min-h-72 max-h-96 object-cover"
                             />
 
                         ) : (
