@@ -12,8 +12,8 @@ export const backpack: Item = {
     location: "Main Science Library, 2nd Floor",
     date: "Dec 05, 2026",
    imageUrl: "/images/canvas_backpack.webp",
-    contactName: "Layla Al-Mansoor",
-    contactEmail: "l.almansoor@university.edu"
+    contactName: "Jaber Hmedan",
+contactEmail: "your-email@university.edu",
 };
 
 export const laptop: Item = {
