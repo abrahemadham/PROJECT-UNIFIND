@@ -82,21 +82,24 @@ function MyProfile() {
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
 
-                            <div>
+                           <div>
 
-                                <label className="block text-sm font-semibold text-forest mb-1">
+    <label htmlFor="fullName"
+        className="block text-sm font-semibold text-forest mb-1">
 
-                                    Full Name
+        Full Name
 
-                                </label>
+    </label>
 
-                                <input
-                                    value={name}
-                                    onChange={(event) => setName(event.target.value)}
-                                    className="border rounded-lg p-2 w-full"
-                                />
+    <input
+        id="fullName"
+        value={name}
+        onChange={(event) => setName(event.target.value)}
+        className="border rounded-lg p-2 w-full"
+        required
+    />
 
-                            </div>
+</div>
 
                             <div>
 
