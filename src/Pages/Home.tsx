@@ -2,7 +2,7 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import HomeItemCard from "../components/HomeItemCard";
-import { backpack, laptop, keys, campusImage } from "../Data/homePreviewItems";
+import { backpack, laptop, keys} from "../Data/homePreviewItems";
 
 function Home() {
 
@@ -30,7 +30,7 @@ function Home() {
                             <h1 className="text-3xl md:text-[44px] font-bold leading-tight text-forest">
 
                                 Lost Something? 
-                                <p></p>
+                                <br />
                                 Find It Here.
 
                             </h1>
@@ -67,7 +67,7 @@ function Home() {
                         <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
 
                             <img
-                                src={campusImage}
+                               src="/images/campus.webp"
                                 alt="University campus"
                                 className="w-full aspect-16/10 object-cover"
                             />
@@ -141,7 +141,7 @@ function Home() {
                             <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
 
                               <div className="w-11 h-11 bg-green-100 rounded-lg flex items-center justify-center mb-3">
-    <img src="/images/post_add.svg" alt="Report" className="w-7 h-7" />
+  <img src="/images/report.webp" alt="Report" className="w-7 h-7" />
 </div>
                                 <h3 className="text-lg font-semibold text-forest">
 
@@ -163,7 +163,7 @@ function Home() {
                                <div className="w-11 h-11 bg-[#D1FFA0] rounded-lg flex items-center justify-center mb-3">
 
     <img
-        src="/images/search.png"
+       src="/images/searchfind.webp"
         alt="Search"
         className="w-7 h-7 object-contain"
     />
@@ -190,7 +190,7 @@ function Home() {
                                <div className="w-11 h-11 bg-gold rounded-lg flex items-center justify-center mb-3">
 
     <img
-        src="/images/mail.png"
+        src="/images/mail.webp"
         alt="Contact"
         className="w-7 h-7 object-contain"
     />
