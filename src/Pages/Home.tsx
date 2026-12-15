@@ -1,11 +1,30 @@
-
+import { useState, useEffect } from "react";
+import type { Item } from "../Data/itemData";
+import { getItems } from "../services/itemService";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import HomeItemCard from "../components/HomeItemCard";
-import { backpack, laptop, keys} from "../Data/homePreviewItems";
 
 function Home() {
+const [items, setItems] = useState<Item[]>([]);
+const [error, setError] = useState("");
 
+useEffect(() => {
+
+    async function loadItems() {
+
+        try {
+            const data = await getItems();
+            setItems(data);
+        } catch {
+            setError("Failed to load items");
+        }
+
+    }
+
+    loadItems();
+
+}, []);
     return (
         <div className="min-h-screen flex flex-col bg-ivory text-navy">
 
@@ -112,11 +131,11 @@ function Home() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-                        <HomeItemCard item={backpack} />
+{error && <p>{error}</p>}
 
-                        <HomeItemCard item={laptop} />
-
-                        <HomeItemCard item={keys} />
+{items.map((item) => (
+    <HomeItemCard key={item.id} item={item} />
+))}
 
                     </div>
 

@@ -1,13 +1,57 @@
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 function MyProfile() {
 
-    const [name, setName] = useState("Layla Al-Mansoor");
-    const [email, setEmail] = useState("l.almansoor@university.edu");
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
     const [editing, setEditing] = useState(false);
+
+    const [studentId, setStudentId] = useState("");
+    const [department, setDepartment] = useState("");
+    const [campus, setCampus] = useState("");
+    const [memberSince, setMemberSince] = useState("");
+
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+
+        async function loadProfile() {
+
+            try {
+
+                const response = await fetch(
+                    "https://mocki.io/v1/3726ae87-8f48-47da-80ee-4c5530290fe2"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Failed to load profile");
+                }
+
+                const data = await response.json();
+
+                setName(data.name);
+                setEmail(data.email);
+                setStudentId(data.studentId);
+                setDepartment(data.department);
+                setCampus(data.campus);
+                setMemberSince(data.memberSince);
+
+            } catch {
+
+                setError("Failed to load profile");
+
+            }
+
+            setLoading(false);
+
+        }
+
+        loadProfile();
+
+    }, []);
 
     function editProfile() {
         setEditing(!editing);
@@ -23,6 +67,10 @@ function MyProfile() {
                 <h1 className="text-3xl font-bold text-forest">
                     My Profile
                 </h1>
+
+                {loading && <p>Loading...</p>}
+
+                {error && <p className="text-red-600">{error}</p>}
 
                 <p className="text-gray-600 text-sm mt-1 mb-6">
 
@@ -67,6 +115,7 @@ function MyProfile() {
 
                         <button
                             onClick={editProfile}
+                            disabled={loading || error !== ""}
                             className="border border-gray-300 text-forest font-semibold text-sm px-4 py-2.5 rounded-lg hover:bg-green-100"
                         >
 
@@ -82,34 +131,40 @@ function MyProfile() {
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
 
-                           <div>
+                            <div>
 
-    <label htmlFor="fullName"
-        className="block text-sm font-semibold text-forest mb-1">
+                                <label
+                                    htmlFor="fullName"
+                                    className="block text-sm font-semibold text-forest mb-1"
+                                >
 
-        Full Name
+                                    Full Name
 
-    </label>
+                                </label>
 
-    <input
-        id="fullName"
-        value={name}
-        onChange={(event) => setName(event.target.value)}
-        className="border rounded-lg p-2 w-full"
-        required
-    />
+                                <input
+                                    id="fullName"
+                                    value={name}
+                                    onChange={(event) => setName(event.target.value)}
+                                    className="border rounded-lg p-2 w-full"
+                                    required
+                                />
 
-</div>
+                            </div>
 
                             <div>
 
-                                <label className="block text-sm font-semibold text-forest mb-1">
+                                <label
+                                    htmlFor="universityEmail"
+                                    className="block text-sm font-semibold text-forest mb-1"
+                                >
 
                                     University Email
 
                                 </label>
 
                                 <input
+                                    id="universityEmail"
                                     type="email"
                                     value={email}
                                     onChange={(event) => setEmail(event.target.value)}
@@ -142,7 +197,7 @@ function MyProfile() {
 
                             <p className="text-sm mt-1">
 
-                                STU-2026-4189
+                                {studentId}
 
                             </p>
 
@@ -158,7 +213,7 @@ function MyProfile() {
 
                             <p className="text-sm mt-1">
 
-                                Computer Science & Engineering
+                                {department}
 
                             </p>
 
@@ -174,7 +229,7 @@ function MyProfile() {
 
                             <p className="text-sm mt-1">
 
-                                Main Campus
+                                {campus}
 
                             </p>
 
@@ -190,7 +245,7 @@ function MyProfile() {
 
                             <p className="text-sm mt-1">
 
-                                Sep 14, 2026
+                                {memberSince}
 
                             </p>
 
