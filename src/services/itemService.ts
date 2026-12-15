@@ -1,36 +1,37 @@
-
 import type { Item } from "../Data/itemData";
 
 export type NewItem = Omit<Item, "id">;
 
-export async function createItem(item: NewItem): Promise<Item> {
-  const response = await fetch("YOUR_API_URL", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(item),
-  });
+const API_URL = "https://6b20322a1cafc5cf6f049a6e.mockapi.io/api/v1/items";
 
+async function readResponse<T>(response: Response): Promise<T> {
   if (!response.ok) {
-    throw new Error("Failed to submit report");
+    throw new Error(`API request failed (${response.status})`);
   }
-
-  const result: Item = await response.json();
-
-  return result;
+  return (await response.json()) as T;
 }
+
 export async function getItems(): Promise<Item[]> {
+  return readResponse<Item[]>(await fetch(API_URL));
+}
 
-    const response = await fetch(
-        "https://mocki.io/v1/748ef79f-0f9b-49c0-b5b8-9074980aeb24"
-    );
+export async function getItemById(id: string | number): Promise<Item> {
+  return readResponse<Item>(await fetch(`${API_URL}/${encodeURIComponent(String(id))}`));
+}
 
-    if (!response.ok) {
-        throw new Error("Failed to load items");
-    }
+export async function createItem(item: NewItem): Promise<Item> {
+  return readResponse<Item>(await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(item),
+  }));
+}
 
-    const items: Item[] = await response.json();
-
-    return items;
+export async function deleteItem(id: string | number): Promise<void> {
+  const response = await fetch(`${API_URL}/${encodeURIComponent(String(id))}`, {
+    method: "DELETE",
+  });
+  if (!response.ok) {
+    throw new Error(`Failed to delete item (${response.status})`);
+  }
 }
