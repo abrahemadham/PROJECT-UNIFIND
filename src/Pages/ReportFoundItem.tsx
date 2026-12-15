@@ -9,6 +9,29 @@ const ReportFoundItem = () => {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
   const [imageName, setImageName] = useState("");
+  const [imageUrl, setImageUrl] = useState("");
+
+  function handleImageChange(file?: File) {
+    if (!file) { setImageName(""); setImageUrl(""); return; }
+    if (!["image/png", "image/jpeg"].includes(file.type)) {
+      setError("Please choose a JPG or PNG image.");
+      return;
+    }
+    if (file.size > 350000) {
+      setError("Image must be smaller than 350 KB.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setImageUrl(reader.result);
+        setImageName(file.name);
+        setError("");
+      }
+    };
+    reader.onerror = () => setError("Could not read the selected image.");
+    reader.readAsDataURL(file);
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -28,7 +51,7 @@ const ReportFoundItem = () => {
       type: "Found",
       location: getValue("location"),
       date: getValue("date"),
-      imageUrl: "",
+      imageUrl,
       contactName: getValue("contactName"),
       contactEmail: getValue("contactEmail"),
     };
@@ -43,6 +66,7 @@ const ReportFoundItem = () => {
       setSuccess(true);
       form.reset();
       setImageName("");
+      setImageUrl("");
 
     } catch (err) {
       setError(
@@ -219,7 +243,7 @@ const ReportFoundItem = () => {
                 className="hidden"
                 onChange={(event) => {
                   const file = event.target.files?.[0];
-                  setImageName(file ? file.name : "");
+                  handleImageChange(file);
                 }}
               />
 
@@ -269,6 +293,7 @@ const ReportFoundItem = () => {
                 setError("");
                 setSuccess(false);
                 setImageName("");
+                setImageUrl("");
               }}
               className="border border-gray-300 text-navy px-5 py-2.5 rounded-md hover:bg-gray-100"
             >
