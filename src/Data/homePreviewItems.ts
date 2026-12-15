@@ -11,7 +11,7 @@ export const backpack: Item = {
     type: "Lost",
     location: "Main Science Library, 2nd Floor",
     date: "Dec 05, 2026",
-    imageUrl: "https://lh3.googleusercontent.com/aida/ALJJyrAzY2vcsq-S8m-JQ_0znGOa3mEN4KedEaKEc7WKev1nG41IQeDQIyUxK6HdXFTRI0M_dgeaVXqiLxOSVX6TAERy9t4GIyzntNmHyJeOhSX5vQ5g6MBq-nRWTNAIYcI2eYjPsA1OHVLk-7Nn4TfJRbXVqsES4RRXpUvg9958PxU3djZMW-kV5HAx7itIMxFZjMR9_19gaNOtqYKsrCntfHav-PiEktgUfixMnUPZfMG9MGHU0hU_MA",
+   imageUrl: "/images/canvas_backpack.webp",
     contactName: "Layla Al-Mansoor",
     contactEmail: "l.almansoor@university.edu"
 };
@@ -24,7 +24,7 @@ export const laptop: Item = {
     type: "Found",
     location: "Engineering Cafe, Table 4",
     date: "Dec 06, 2026",
-    imageUrl: "https://lh3.googleusercontent.com/aida/ALJJyrAEkXXhP4aHLmMzaPcr0_xFfp-LE6uMmhhEH1Awzmv4MTni1bLK9zHoN-iANKLI4dm5LBxN-4E-eyYt-G8YtPuY9fE5KD2LeWWPC66AcCF0tV8q8lc9KeQSRgQwBuaR7pMFzoC6ysVi0tRM2ejIGk64m6EQofTfKA4pxccCaEVVipgC0l6O5NXYVzyYdYF38OLtXp_JbzoCtuzC3pKCYx7dWTq_Jhkb2UBWaAtyNaIo5SCA0A",
+   imageUrl: "/images/silver_laptop.webp",
     contactName: "Omar Haddad",
     contactEmail: "o.haddad@university.edu"
 };
@@ -37,7 +37,7 @@ export const keys: Item = {
     type: "Found",
     location: "North Quad Stone Bench",
     date: "Dec 06, 2026",
-    imageUrl: "https://lh3.googleusercontent.com/aida/ALJJyrBjZ0WAYDNoXfHyjFNdNQ_eHp0tX0XMgdx7tR3pT_xWXVrZUSYUR5Q6WXx4OR5FWnBxSrVDo9tzXpv--0eDoT-_IclSGLAg7HsPq_J4QJG1B32_Z65absQf1cSDWNEHEriKrbaEL6ChEMshnQ0G9EZjuzza3nCIcyI1z3K1TEQIaL_TwAloxVEeYPGkmxswcPYf7ijwz0-8T334QXVPAOFg-_JVD9F8kXLaW",
+   imageUrl: "/images/keys_on_lanyard.webp",
     contactName: "Sara Khalil",
     contactEmail: "s.khalil@university.edu"
 };

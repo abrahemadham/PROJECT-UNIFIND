@@ -141,7 +141,7 @@ function Home() {
                             <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
 
                               <div className="w-11 h-11 bg-green-100 rounded-lg flex items-center justify-center mb-3">
-  <img src="/images/report.webp" alt="Report" className="w-7 h-7" />
+<img src="/images/report.png" alt="Report" className="w-7 h-7" />
 </div>
                                 <h3 className="text-lg font-semibold text-forest">
 
@@ -163,9 +163,9 @@ function Home() {
                                <div className="w-11 h-11 bg-[#D1FFA0] rounded-lg flex items-center justify-center mb-3">
 
     <img
-       src="/images/searchfind.webp"
+       src="/images/searchfind.png"
         alt="Search"
-        className="w-7 h-7 object-contain"
+     className="w-full h-full object-contain scale-250"
     />
 
 </div>
