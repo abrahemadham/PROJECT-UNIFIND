@@ -6,4 +6,27 @@
   --color-navy: #172D4D;
   --color-ivory: #F5F4EE;
   --color-gold: #D6A84B;
+
+  /* Compatibility colors used by the Browse and Account pages */
+  --color-forest-green: #123D2B;
+  --color-navy-blue: #172D4D;
+  --color-lime-green: #8CCF45;
+  --color-on-lime-green: #123D2B;
+  --color-light-surface: #F5F4EE;
+  --color-light-surface-container: #FFFFFF;
+  --color-light-surface-container-high: #F3F4F6;
+  --color-light-surface-container-low: #FAFAF9;
+  --color-light-outline: #D1D5DB;
+  --color-light-outline-variant: #E5E7EB;
+  --color-light-on-surface-variant: #6B7280;
+  --color-light-secondary-container: #D1FFA0;
+  --color-lost-bg: #FEE2E2;
+  --color-on-lost-bg: #991B1B;
+  --color-found-bg: #DCFCE7;
+  --color-on-found-bg: #166534;
+  --color-light-primary-container: #DCFCE7;
+  --color-light-on-primary-container: #166534;
+  --color-light-error: #DC2626;
+  --color-light-error-container: #FEE2E2;
+  --color-on-found-bg: #166534;
 }
