@@ -1,12 +1,34 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import HomeItemCard from "../components/HomeItemCard";
 import { useItems } from "../hooks/useItems";
+import { getSiteAssets, type SiteAsset } from "../services/itemService";
 
 function Home() {
   const { items, error } = useItems();
+  const [siteAssets, setSiteAssets] = useState<SiteAsset[]>([]);
+  const [assetsError, setAssetsError] = useState("");
   const recentItems = items.slice(0, 6);
+
+  useEffect(() => {
+    let active = true;
+
+    getSiteAssets()
+      .then((assets) => {
+        if (active) setSiteAssets(assets);
+      })
+      .catch(() => {
+        if (active) setAssetsError("Could not load homepage images.");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const assetUrl = (title: string) =>
+    siteAssets.find((asset) => asset.title === title)?.imageUrl ?? "";
 
   return (
     <div className="min-h-screen flex flex-col bg-ivory text-navy">
@@ -23,8 +45,10 @@ function Home() {
                 <LinkButton href="/report-lost" className="bg-forest text-white">Report an Item</LinkButton>
               </div>
             </div>
-            <div className="overflow-hidden rounded-2xl border border-gray-200 shadow-sm">
-              <img src="https://res.cloudinary.com/kfywd4bj/image/upload/v1797438761/campus.png" alt="University campus" className="aspect-[16/10] w-full object-cover" />
+            <div className="overflow-hidden rounded-2xl border border-gray-200 shadow-sm bg-gray-100">
+              {assetUrl("Campus Hero") && (
+                <img src={assetUrl("Campus Hero")} alt="University campus" className="aspect-[16/10] w-full object-cover" />
+              )}
             </div>
           </div>
         </section>
@@ -42,10 +66,11 @@ function Home() {
         </section>
 
         <section className="border-t border-gray-200 bg-[#FDFCF6] py-12">
+          {assetsError && <p role="alert" className="mx-auto mb-4 max-w-7xl px-4 text-sm text-red-700">{assetsError}</p>}
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-3">
-            <FeatureCard image="/img/report.png" title="1. Report Lost or Found">Submit a quick form with the item name, category, campus location, date, and photo.</FeatureCard>
-            <FeatureCard image="/img/searchfind.png" title="2. Browse & Filter">Search by keyword or filter between Lost and Found items.</FeatureCard>
-            <FeatureCard image="/img/mail.webp" title="3. Contact & Reunite">Contact the student who reported the item and arrange to return it.</FeatureCard>
+            <FeatureCard image={assetUrl("Report")} title="1. Report Lost or Found">Submit a quick form with the item name, category, campus location, date, and photo.</FeatureCard>
+            <FeatureCard image={assetUrl("Search")} title="2. Browse & Filter">Search by keyword or filter between Lost and Found items.</FeatureCard>
+            <FeatureCard image={assetUrl("Contact")} title="3. Contact & Reunite">Contact the student who reported the item and arrange to return it.</FeatureCard>
           </div>
         </section>
       </main>
@@ -60,7 +85,9 @@ function LinkButton({ href, className, children }: { href: string; className: st
 
 function FeatureCard({ image, title, children }: { image: string; title: string; children: ReactNode }) {
   return <article className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-    <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-green-100"><img src={image} alt="" className="h-7 w-7 object-contain" /></div>
+    <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-green-100">
+      {image && <img src={image} alt="" className="h-7 w-7 object-contain" />}
+    </div>
     <h3 className="text-lg font-semibold text-forest">{title}</h3>
     <p className="mt-2 text-sm text-navy">{children}</p>
   </article>;
