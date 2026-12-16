@@ -13,7 +13,6 @@ function Home() {
 
   useEffect(() => {
     let active = true;
-
     getSiteAssets()
       .then((assets) => {
         if (active) setSiteAssets(assets);
@@ -21,7 +20,6 @@ function Home() {
       .catch(() => {
         if (active) setAssetsError("Could not load homepage images.");
       });
-
     return () => {
       active = false;
     };
@@ -45,7 +43,7 @@ function Home() {
                 <LinkButton href="/report-lost" className="bg-forest text-white">Report an Item</LinkButton>
               </div>
             </div>
-            <div className="overflow-hidden rounded-2xl border border-gray-200 shadow-sm bg-gray-100">
+            <div className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 shadow-sm">
               {assetUrl("Campus Hero") && (
                 <img src={assetUrl("Campus Hero")} alt="University campus" className="aspect-[16/10] w-full object-cover" />
               )}
@@ -66,11 +64,23 @@ function Home() {
         </section>
 
         <section className="border-t border-gray-200 bg-[#FDFCF6] py-12">
-          {assetsError && <p role="alert" className="mx-auto mb-4 max-w-7xl px-4 text-sm text-red-700">{assetsError}</p>}
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-3">
-            <FeatureCard image={assetUrl("Report")} title="1. Report Lost or Found">Submit a quick form with the item name, category, campus location, date, and photo.</FeatureCard>
-            <FeatureCard image={assetUrl("Search")} title="2. Browse & Filter">Search by keyword or filter between Lost and Found items.</FeatureCard>
-            <FeatureCard image={assetUrl("Contact")} title="3. Contact & Reunite">Contact the student who reported the item and arrange to return it.</FeatureCard>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <header className="mb-8 text-center">
+              <h2 className="text-2xl font-bold text-forest md:text-[32px]">How UNIFIND Works</h2>
+              <p className="mt-2 text-sm text-gray-600">Three simple steps to reunite students with their belongings.</p>
+            </header>
+            {assetsError && <p role="alert" className="mb-4 text-sm text-red-700">{assetsError}</p>}
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              <FeatureCard image={assetUrl("Report")} iconBackground="bg-[#DDF0E1]" title="1. Report Lost or Found">
+                Submit a quick form with the item name, category, campus location, date, and an optional photo.
+              </FeatureCard>
+              <FeatureCard image={assetUrl("Search")} iconBackground="bg-[#E5F3D8]" title="2. Browse & Filter">
+                Search by keyword, filter by item category, or switch between Lost and Found listings in seconds.
+              </FeatureCard>
+              <FeatureCard image={assetUrl("Contact")} iconBackground="bg-[#F5E5C9]" title="3. Contact & Reunite">
+                Reach out directly to the student who reported the item via email or the simple contact form.
+              </FeatureCard>
+            </div>
           </div>
         </section>
       </main>
@@ -83,14 +93,16 @@ function LinkButton({ href, className, children }: { href: string; className: st
   return <a href={href} className={`rounded-lg px-6 py-3 font-semibold hover:brightness-95 ${className}`}>{children}</a>;
 }
 
-function FeatureCard({ image, title, children }: { image: string; title: string; children: ReactNode }) {
-  return <article className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-    <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-green-100">
-      {image && <img src={image} alt="" className="h-7 w-7 object-contain" />}
-    </div>
-    <h3 className="text-lg font-semibold text-forest">{title}</h3>
-    <p className="mt-2 text-sm text-navy">{children}</p>
-  </article>;
+function FeatureCard({ image, iconBackground, title, children }: { image: string; iconBackground: string; title: string; children: ReactNode }) {
+  return (
+    <article className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <div className={`mb-3 flex h-12 w-12 items-center justify-center rounded-lg ${iconBackground}`}>
+        {image && <img src={image} alt="" className="h-6 w-6 object-contain" />}
+      </div>
+      <h3 className="text-base font-semibold text-forest">{title}</h3>
+      <p className="mt-2 text-sm leading-6 text-gray-600">{children}</p>
+    </article>
+  );
 }
 
 export default Home;
