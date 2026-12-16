@@ -70,7 +70,7 @@ function Home() {
               <p className="mt-2 text-sm text-gray-600">Three simple steps to reunite students with their belongings.</p>
             </header>
             {assetsError && <p role="alert" className="mb-4 text-sm text-red-700">{assetsError}</p>}
-            <div className="grid w-full min-w-0 grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid w-full min-w-0 grid-cols-1 items-stretch gap-5 sm:grid-cols-3">
               <FeatureCard image={assetUrl("Report")} iconBackground="bg-[#DDF0E1]" title="1. Report Lost or Found">
                 Submit a quick form with the item name, category, campus location, date, and an optional photo.
               </FeatureCard>
