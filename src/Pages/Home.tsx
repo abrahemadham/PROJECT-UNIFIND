@@ -96,8 +96,8 @@ function LinkButton({ href, className, children }: { href: string; className: st
 function FeatureCard({ image, iconBackground, title, children }: { image: string; iconBackground: string; title: string; children: ReactNode }) {
   return (
     <article className="w-full min-w-0 min-h-[190px] rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-      <div className={`mb-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-lg ${iconBackground}`}>
-        {image && <img src={image} alt="" className="h-6 w-6 object-contain" />}
+      <div className={`mb-4 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg ${iconBackground}`}>
+        {image && <img src={image} alt="" className="h-full w-full scale-[2.4] object-cover" />}
       </div>
       <h3 className="break-words text-lg font-semibold leading-6 text-forest">{title}</h3>
       <p className="mt-2 break-words text-sm leading-5 text-gray-600">{children}</p>
