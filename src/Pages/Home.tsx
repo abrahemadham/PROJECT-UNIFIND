@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import type { Item } from "../Data/itemData";
 import { getItems } from "../services/itemService";
 import Navbar from "../components/Navbar";
@@ -63,11 +64,11 @@ function Home() {
   );
 }
 
-function LinkButton({ href, className, children }: { href: string; className: string; children: React.ReactNode }) {
+function LinkButton({ href, className, children }: { href: string; className: string; children: ReactNode }) {
   return <a href={href} className={`rounded-lg px-6 py-3 font-semibold hover:brightness-95 ${className}`}>{children}</a>;
 }
 
-function FeatureCard({ image, title, children }: { image: string; title: string; children: React.ReactNode }) {
+function FeatureCard({ image, title, children }: { image: string; title: string; children: ReactNode }) {
   return <article className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
     <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-green-100"><img src={image} alt="" className="h-7 w-7 object-contain" /></div>
     <h3 className="text-lg font-semibold text-forest">{title}</h3>
