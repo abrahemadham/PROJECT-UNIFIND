@@ -1,22 +1,12 @@
-import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import type { Item } from "../Data/itemData";
-import { getItems } from "../services/itemService";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import HomeItemCard from "../components/HomeItemCard";
+import { useItems } from "../hooks/useItems";
 
 function Home() {
-  const [items, setItems] = useState<Item[]>([]);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    let active = true;
-    getItems()
-      .then((data) => { if (active) setItems(data.slice(0, 6)); })
-      .catch(() => { if (active) setError("Failed to load recently reported items."); });
-    return () => { active = false; };
-  }, []);
+  const { items, error } = useItems();
+  const recentItems = items.slice(0, 6);
 
   return (
     <div className="min-h-screen flex flex-col bg-ivory text-navy">
@@ -46,9 +36,9 @@ function Home() {
           </div>
           {error && <p role="alert" className="mb-4 text-red-700">{error}</p>}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {items.map((item) => <HomeItemCard key={item.id} item={item} />)}
+            {recentItems.map((item) => <HomeItemCard key={item.id} item={item} />)}
           </div>
-          {!error && items.length === 0 && <p className="py-8 text-center text-gray-600">No items have been reported yet.</p>}
+          {!error && recentItems.length === 0 && <p className="py-8 text-center text-gray-600">No items have been reported yet.</p>}
         </section>
 
         <section className="border-t border-gray-200 bg-[#FDFCF6] py-12">
