@@ -1,27 +1,15 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { getItems } from "../services/itemService";
 import { ITEM_CATEGORIES } from "../Data/itemCategories";
-import type { Item } from "../Data/itemData";
+import { useItems } from "../hooks/useItems";
 
 function BrowseItems() {
-  const [items, setItems] = useState<Item[]>([]);
+  const { items, loading, error } = useItems();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [type, setType] = useState("All");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    let active = true;
-    getItems()
-      .then((data) => { if (active) setItems(data); })
-      .catch(() => { if (active) setError("Could not load items. Please try again."); })
-      .finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
-  }, []);
 
   const filteredItems = items.filter((item) => {
     const query = search.trim().toLowerCase();
